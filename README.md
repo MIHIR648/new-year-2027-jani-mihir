@@ -9,7 +9,7 @@ A luxury obsidian-and-champagne-gold New Year 2027 greeting website designed for
 - **Signature Note & Calligraphic Animation**: Heartfelt New Year letter signed by **Jani Mihir** with scroll-revealed golden signature flourish.
 - **Premium Hover & Touch Animations**: Magnetic cursor pull, diagonal specular sheen sweeps, rotating conic gold border glows, ripple press feedback, and 3D spotlight tilt cards.
 - **Personalize & Share Studio**:
-  - Live personalized links (`?to=Name&msg=Custom+note`)
+  - Live personalized links (`?from=Sender&to=Name&msg=Custom+note`) — sender's name is used only on the personalized card, callout, and share link while keeping Jani Mihir as the site creator
   - One-click **Copy Link**, **WhatsApp Share**, and mobile **Native Share**
   - Client-side high-resolution **1080×1350 PNG Greeting Card** download
 - **Optional Celebration Audio**: Pure Web Audio API harmonic chime synthesizer (muted by default, toggle in header).

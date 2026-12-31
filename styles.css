@@ -1133,7 +1133,7 @@ main,
 .custom-note-callout {
   max-width: 52ch;
   margin: 0 auto 1.55rem;
-  padding: 1rem 1.5rem;
+  padding: 1.05rem 1.5rem;
   border-radius: var(--radius-sm);
   border-left: 2px solid var(--gold-primary);
   border-right: 2px solid var(--gold-primary);
@@ -1144,6 +1144,22 @@ main,
   line-height: 1.55;
   color: var(--gold-light);
   word-break: break-word;
+}
+
+.callout-text-row {
+  display: block;
+}
+
+.callout-from {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
 }
 
 .callout-mark {
@@ -1430,6 +1446,24 @@ main,
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--gold-bright);
+}
+
+.field-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.preview-sender.is-placeholder {
+  opacity: 0.62;
+  font-style: italic;
+  letter-spacing: 0.14em;
+}
+
+.btn[disabled] {
+  opacity: 0.68;
+  cursor: wait;
+  pointer-events: none;
 }
 
 .optional-tag {

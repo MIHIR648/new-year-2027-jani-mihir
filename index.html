@@ -225,9 +225,12 @@
           <p class="letter-salutation" id="letter-salutation">Dear Friend,</p>
 
           <blockquote class="custom-note-callout" id="custom-note-callout" hidden>
-            <span class="callout-mark" aria-hidden="true">&ldquo;</span>
-            <span id="custom-note-callout-text"></span>
-            <span class="callout-mark" aria-hidden="true">&rdquo;</span>
+            <span class="callout-text-row">
+              <span class="callout-mark" aria-hidden="true">&ldquo;</span>
+              <span id="custom-note-callout-text"></span>
+              <span class="callout-mark" aria-hidden="true">&rdquo;</span>
+            </span>
+            <cite class="callout-from" id="custom-note-callout-from" hidden></cite>
           </blockquote>
 
           <div class="letter-body" id="letter-body">
@@ -402,6 +405,19 @@
           <!-- Controls -->
           <div class="studio-controls">
             <div class="field-group">
+              <label for="sender-input" class="field-label">Your Name (From)</label>
+              <input
+                type="text"
+                id="sender-input"
+                class="luxury-input"
+                maxlength="40"
+                placeholder="e.g. Enter your name"
+                autocomplete="name"
+              >
+              <span class="field-hint">Appears only on this personalized card &amp; shared link.</span>
+            </div>
+
+            <div class="field-group">
               <label for="recipient-input" class="field-label">Recipient&rsquo;s Name</label>
               <input
                 type="text"
@@ -419,7 +435,7 @@
                 class="luxury-input luxury-textarea"
                 rows="3"
                 maxlength="180"
-                placeholder="Leave blank to use Jani Mihir&rsquo;s signature message..."
+                placeholder="Write your own personal New Year 2027 wish..."
               ></textarea>
             </div>
 
@@ -444,7 +460,7 @@
                     <polyline points="7 10 12 15 17 10"/>
                     <line x1="12" y1="15" x2="12" y2="3"/>
                   </svg>
-                  <span>Download Card (PNG)</span>
+                  <span id="download-card-label">Download Card (PNG)</span>
                 </span>
               </button>
 
@@ -500,8 +516,8 @@
 
               <div class="preview-bottom">
                 <span class="preview-line"></span>
-                <span class="preview-from-label">With warmth from</span>
-                <span class="preview-sender">Jani Mihir</span>
+                <span class="preview-from-label" id="preview-from-label">With warmth from</span>
+                <span class="preview-sender is-placeholder" id="preview-sender">Your Name</span>
               </div>
             </div>
           </div>

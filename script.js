@@ -26,6 +26,7 @@
   const letterSalutation = document.getElementById("letter-salutation");
   const customNoteCallout = document.getElementById("custom-note-callout");
   const customNoteCalloutText = document.getElementById("custom-note-callout-text");
+  const customNoteCalloutFrom = document.getElementById("custom-note-callout-from");
   const countdownWrapper = document.getElementById("countdown-wrapper");
   const celebrationBanner = document.getElementById("celebration-banner");
 
@@ -39,14 +40,17 @@
   const lanternCountEl = document.getElementById("lantern-count");
   const lanternCounterTextEl = document.getElementById("lantern-counter-text");
 
+  const senderInput = document.getElementById("sender-input");
   const recipientInput = document.getElementById("recipient-input");
   const customNoteInput = document.getElementById("custom-note-input");
   const previewTo = document.getElementById("preview-to");
   const previewNote = document.getElementById("preview-note");
+  const previewSender = document.getElementById("preview-sender");
 
   const copyLinkBtn = document.getElementById("copy-link-btn");
   const copyLinkLabel = document.getElementById("copy-link-label");
   const downloadCardBtn = document.getElementById("download-card-btn");
+  const downloadCardLabel = document.getElementById("download-card-label");
   const whatsappBtn = document.getElementById("whatsapp-btn");
   const nativeShareBtn = document.getElementById("native-share-btn");
 
@@ -775,22 +779,37 @@
   /* ------------------------------------------------------------------------
      Personalize & Share Studio (URL Sync + Copy + WhatsApp + PNG Download)
      ------------------------------------------------------------------------ */
-  function readUrlParams() {
-    const params = new URLSearchParams(window.location.search);
-    const to = (params.get("to") || "").trim().slice(0, 40);
-    const msg = (params.get("msg") || "").trim().slice(0, 180);
-    return { to, msg };
+  // Pre-warm fonts on load so PNG card downloads stay instant & reliable
+  if (document.fonts && document.fonts.load) {
+    Promise.allSettled([
+      document.fonts.load('700 120px "Cinzel"'),
+      document.fonts.load('500 36px "Cinzel"'),
+      document.fonts.load('italic 52px "Cormorant Garamond"'),
+      document.fonts.load('400 40px "Cormorant Garamond"'),
+      document.fonts.load('500 22px "Plus Jakarta Sans"')
+    ]).catch(() => {});
   }
 
-  function applyPersonalization(to, msg) {
-    const cleanTo = to.trim();
-    const cleanMsg = msg.trim();
+  function readUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    const from = (params.get("from") || "").trim().slice(0, 40);
+    const to = (params.get("to") || "").trim().slice(0, 40);
+    const msg = (params.get("msg") || "").trim().slice(0, 180);
+    return { from, to, msg };
+  }
+
+  function applyPersonalization(from, to, msg) {
+    const cleanFrom = (from || "").trim();
+    const cleanTo = (to || "").trim();
+    const cleanMsg = (msg || "").trim();
 
     if (cleanTo) {
       heroGreeting.textContent = `Dear ${cleanTo},`;
       letterSalutation.textContent = `Dear ${cleanTo},`;
       previewTo.textContent = `Dear ${cleanTo},`;
-      document.title = `Happy New Year 2027, ${cleanTo} — From Jani Mihir`;
+      document.title = cleanFrom
+        ? `Happy New Year 2027, ${cleanTo} — From ${cleanFrom}`
+        : `Happy New Year 2027, ${cleanTo} — From Jani Mihir`;
     } else {
       heroGreeting.textContent = "With Warmest Wishes";
       letterSalutation.textContent = "Dear Friend,";
@@ -798,13 +817,37 @@
       document.title = "Happy New Year 2027 — Jani Mihir";
     }
 
+    // Sender name ONLY applies to the personalized message section / card / share
+    if (previewSender) {
+      if (cleanFrom) {
+        previewSender.textContent = cleanFrom;
+        previewSender.classList.remove("is-placeholder");
+      } else {
+        previewSender.textContent = "Your Name";
+        previewSender.classList.add("is-placeholder");
+      }
+    }
+
     previewNote.textContent = cleanMsg || DEFAULT_NOTE;
     if (customNoteCallout && customNoteCalloutText) {
       if (cleanMsg) {
         customNoteCalloutText.textContent = cleanMsg;
+        if (customNoteCalloutFrom) {
+          if (cleanFrom) {
+            customNoteCalloutFrom.textContent = `— From ${cleanFrom}`;
+            customNoteCalloutFrom.hidden = false;
+          } else {
+            customNoteCalloutFrom.textContent = "";
+            customNoteCalloutFrom.hidden = true;
+          }
+        }
         customNoteCallout.hidden = false;
       } else {
         customNoteCalloutText.textContent = "";
+        if (customNoteCalloutFrom) {
+          customNoteCalloutFrom.textContent = "";
+          customNoteCalloutFrom.hidden = true;
+        }
         customNoteCallout.hidden = true;
       }
     }
@@ -814,34 +857,39 @@
     const url = new URL(window.location.href);
     url.search = "";
     url.hash = "";
+    const from = senderInput.value.trim();
     const to = recipientInput.value.trim();
     const msg = customNoteInput.value.trim();
+    if (from) url.searchParams.set("from", from);
     if (to) url.searchParams.set("to", to);
     if (msg) url.searchParams.set("msg", msg);
     return url.toString();
   }
 
   function buildShareMessage() {
+    const from = senderInput.value.trim();
     const to = recipientInput.value.trim();
     const note = customNoteInput.value.trim() || DEFAULT_NOTE;
     const url = buildShareUrl();
     const opening = to ? `Dear ${to}, Happy New Year 2027! ✨` : "Happy New Year 2027! ✨";
-    return `${opening}\n\n${note}\n\n— With warmth, Jani Mihir\n${url}`;
+    const signOff = from ? `\n\n— With warmth, ${from}` : "";
+    return `${opening}\n\n${note}${signOff}\n${url}`;
   }
 
   // Initialize from URL query parameters
   const initialParams = readUrlParams();
+  if (initialParams.from) senderInput.value = initialParams.from;
   if (initialParams.to) recipientInput.value = initialParams.to;
   if (initialParams.msg) customNoteInput.value = initialParams.msg;
-  applyPersonalization(initialParams.to, initialParams.msg);
+  applyPersonalization(initialParams.from, initialParams.to, initialParams.msg);
 
-  recipientInput.addEventListener("input", () => {
-    applyPersonalization(recipientInput.value, customNoteInput.value);
-  });
+  function syncStudio() {
+    applyPersonalization(senderInput.value, recipientInput.value, customNoteInput.value);
+  }
 
-  customNoteInput.addEventListener("input", () => {
-    applyPersonalization(recipientInput.value, customNoteInput.value);
-  });
+  senderInput.addEventListener("input", syncStudio);
+  recipientInput.addEventListener("input", syncStudio);
+  customNoteInput.addEventListener("input", syncStudio);
 
   // Copy link button
   copyLinkBtn.addEventListener("click", async () => {
@@ -923,157 +971,267 @@
     });
   }
 
-  async function downloadGreetingCard() {
-    if (document.fonts && document.fonts.ready) {
-      await document.fonts.ready;
-    }
+  let isDownloading = false;
 
-    const W = 1080;
-    const H = 1350;
-    const off = document.createElement("canvas");
-    off.width = W;
-    off.height = H;
-    const c = off.getContext("2d");
-
-    // Background obsidian velvet gradient
-    const bg = c.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, "#100e16");
-    bg.addColorStop(0.5, "#050507");
-    bg.addColorStop(1, "#0d0b11");
-    c.fillStyle = bg;
-    c.fillRect(0, 0, W, H);
-
-    // Warm champagne top glow
-    const glowTop = c.createRadialGradient(W / 2, H * 0.25, 20, W / 2, H * 0.25, 560);
-    glowTop.addColorStop(0, "rgba(229, 199, 122, 0.22)");
-    glowTop.addColorStop(0.55, "rgba(184, 147, 63, 0.06)");
-    glowTop.addColorStop(1, "rgba(0, 0, 0, 0)");
-    c.fillStyle = glowTop;
-    c.fillRect(0, 0, W, H);
-
-    // Subtle golden starfield dust
-    for (let i = 0; i < 120; i++) {
-      const sx = Math.random() * W;
-      const sy = Math.random() * H;
-      const sr = Math.random() * 2.2 + 0.5;
-      c.beginPath();
-      c.arc(sx, sy, sr, 0, Math.PI * 2);
-      c.fillStyle = `rgba(242, 217, 145, ${(Math.random() * 0.45 + 0.1).toFixed(2)})`;
-      c.fill();
-    }
-
-    // Double luxury hairline frame
-    c.strokeStyle = "rgba(229, 199, 122, 0.48)";
-    c.lineWidth = 2;
-    c.strokeRect(48, 48, W - 96, H - 96);
-    c.strokeStyle = "rgba(229, 199, 122, 0.18)";
-    c.lineWidth = 1;
-    c.strokeRect(66, 66, W - 132, H - 132);
-
-    // Corner diamonds
-    const corners = [
-      [48, 48], [W - 48, 48], [48, H - 48], [W - 48, H - 48]
-    ];
-    c.fillStyle = "#E5C77A";
-    corners.forEach(([cx, cy]) => {
-      c.save();
-      c.translate(cx, cy);
-      c.rotate(Math.PI / 4);
-      c.fillRect(-5, -5, 10, 10);
-      c.restore();
-    });
-
-    // Top Edition label with crisp vector 4-point gold stars
-    function drawStar(cx, cy, outerR, innerR, color) {
-      c.save();
-      c.fillStyle = color;
-      c.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const r = i % 2 === 0 ? outerR : innerR;
-        const a = (Math.PI * i) / 4 - Math.PI / 2;
-        const px = cx + Math.cos(a) * r;
-        const py = cy + Math.sin(a) * r;
-        if (i === 0) c.moveTo(px, py);
-        else c.lineTo(px, py);
-      }
-      c.closePath();
-      c.fill();
-      c.restore();
-    }
-
-    c.textAlign = "center";
-    c.textBaseline = "middle";
-    c.fillStyle = "#E5C77A";
-    c.font = '500 22px "Plus Jakarta Sans", sans-serif';
-    c.fillText("M M X X V I I  ·  E D I T I O N", W / 2, 175);
-    drawStar(W / 2 - 210, 175, 9, 3.2, "#E5C77A");
-    drawStar(W / 2 + 210, 175, 9, 3.2, "#E5C77A");
-
-    // Recipient
-    const to = recipientInput.value.trim();
-    const note = customNoteInput.value.trim() || DEFAULT_NOTE;
-    c.fillStyle = "#FFF3CF";
-    c.font = 'italic 52px "Cormorant Garamond", Georgia, serif';
-    c.fillText(to ? `Dear ${to},` : "With Warmest Wishes,", W / 2, 340);
-
-    // Kicker
-    c.fillStyle = "#F7F4EC";
-    c.font = '500 36px "Cinzel", Georgia, serif';
-    c.fillText("H A P P Y   N E W   Y E A R", W / 2, 465);
-
-    // Sculptural 2027 gradient
-    const yrGrad = c.createLinearGradient(W * 0.25, 520, W * 0.75, 760);
-    yrGrad.addColorStop(0, "#FFF6D8");
-    yrGrad.addColorStop(0.5, "#E5C77A");
-    yrGrad.addColorStop(1, "#B8933F");
-    c.shadowColor = "rgba(229, 199, 122, 0.35)";
-    c.shadowBlur = 45;
-    c.fillStyle = yrGrad;
-    c.font = '700 220px "Cinzel", Georgia, serif';
-    c.fillText("2027", W / 2, 620);
-    c.shadowBlur = 0;
-
-    // Divider line
-    const divGrad = c.createLinearGradient(W / 2 - 180, 0, W / 2 + 180, 0);
-    divGrad.addColorStop(0, "rgba(229, 199, 122, 0)");
-    divGrad.addColorStop(0.5, "rgba(229, 199, 122, 0.85)");
-    divGrad.addColorStop(1, "rgba(229, 199, 122, 0)");
-    c.strokeStyle = divGrad;
-    c.lineWidth = 1.5;
-    c.beginPath();
-    c.moveTo(W / 2 - 180, 770);
-    c.lineTo(W / 2 + 180, 770);
-    c.stroke();
-
-    // Personal note wrapped
-    c.fillStyle = "#D8D2C5";
-    c.font = '400 40px "Cormorant Garamond", Georgia, serif';
-    wrapCanvasText(c, note, W / 2, 910, 740, 56);
-
-    // Footer signature
-    c.strokeStyle = divGrad;
-    c.beginPath();
-    c.moveTo(W / 2 - 90, 1095);
-    c.lineTo(W / 2 + 90, 1095);
-    c.stroke();
-
-    c.fillStyle = "#9A958B";
-    c.font = '400 18px "Plus Jakarta Sans", sans-serif';
-    c.fillText("W I T H   W A R M T H   F R O M", W / 2, 1142);
-
-    c.fillStyle = "#F2D991";
-    c.font = '600 40px "Cinzel", Georgia, serif';
-    c.fillText("J A N I   M I H I R", W / 2, 1196);
-
-    // Trigger download
-    const safeName = (to || "friend").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  function triggerBlobDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    link.download = `happy-new-year-2027-${safeName || "card"}-jani-mihir.png`;
-    link.href = off.toDataURL("image/png");
+    link.href = url;
+    link.download = filename;
+    link.rel = "noopener";
+    link.style.position = "fixed";
+    link.style.left = "-9999px";
+    link.style.top = "-9999px";
+    document.body.appendChild(link);
     link.click();
+    setTimeout(() => {
+      link.remove();
+      URL.revokeObjectURL(url);
+    }, 10000);
+  }
 
-    createBurst(width * 0.5, height * 0.25, null, 0.85);
-    showToast("High-res greeting card PNG downloaded!");
+  function triggerDataUrlDownload(dataUrl, filename) {
+    const link = document.createElement("a");
+    link.href = dataUrl;
+    link.download = filename;
+    link.rel = "noopener";
+    link.style.position = "fixed";
+    link.style.left = "-9999px";
+    link.style.top = "-9999px";
+    document.body.appendChild(link);
+    link.click();
+    setTimeout(() => link.remove(), 2000);
+  }
+
+  function canvasToBlobPromise(targetCanvas) {
+    return new Promise((resolve) => {
+      if (!targetCanvas.toBlob) {
+        resolve(null);
+        return;
+      }
+      try {
+        targetCanvas.toBlob((blob) => resolve(blob), "image/png", 1.0);
+      } catch {
+        resolve(null);
+      }
+    });
+  }
+
+  function slugifyPart(str, fallback) {
+    const clean = (str || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+    return clean || fallback;
+  }
+
+  function waitFontsBounded(ms = 300) {
+    if (!document.fonts || !document.fonts.ready) return Promise.resolve();
+    return Promise.race([
+      document.fonts.ready.catch(() => {}),
+      new Promise((resolve) => setTimeout(resolve, ms))
+    ]);
+  }
+
+  function seededRandom(seed) {
+    let s = seed % 2147483647;
+    if (s <= 0) s += 2147483646;
+    return () => {
+      s = (s * 16807) % 2147483647;
+      return (s - 1) / 2147483646;
+    };
+  }
+
+  async function downloadGreetingCard() {
+    if (isDownloading) return;
+    isDownloading = true;
+    downloadCardBtn.disabled = true;
+    const originalLabel = downloadCardLabel ? downloadCardLabel.textContent : "Download Card (PNG)";
+    if (downloadCardLabel) downloadCardLabel.textContent = "Preparing Card...";
+
+    try {
+      // Wait briefly for fonts without blocking/expiring browser download gesture
+      await waitFontsBounded(300);
+
+      const W = 1080;
+      const H = 1350;
+      const off = document.createElement("canvas");
+      off.width = W;
+      off.height = H;
+      const c = off.getContext("2d");
+      if (!c) throw new Error("Canvas unavailable");
+
+      // Background obsidian velvet gradient
+      const bg = c.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#100e16");
+      bg.addColorStop(0.5, "#050507");
+      bg.addColorStop(1, "#0d0b11");
+      c.fillStyle = bg;
+      c.fillRect(0, 0, W, H);
+
+      // Warm champagne top glow
+      const glowTop = c.createRadialGradient(W / 2, H * 0.25, 20, W / 2, H * 0.25, 560);
+      glowTop.addColorStop(0, "rgba(229, 199, 122, 0.22)");
+      glowTop.addColorStop(0.55, "rgba(184, 147, 63, 0.06)");
+      glowTop.addColorStop(1, "rgba(0, 0, 0, 0)");
+      c.fillStyle = glowTop;
+      c.fillRect(0, 0, W, H);
+
+      // Deterministic subtle golden starfield dust (kept outside text safe area)
+      const rand = seededRandom(2027);
+      for (let i = 0; i < 120; i++) {
+        const sx = rand() * W;
+        const sy = rand() * H;
+        if (sx > 210 && sx < 870 && sy > 240 && sy < 1230) continue;
+        const sr = rand() * 2.2 + 0.6;
+        c.beginPath();
+        c.arc(sx, sy, sr, 0, Math.PI * 2);
+        c.fillStyle = `rgba(242, 217, 145, ${(rand() * 0.45 + 0.14).toFixed(2)})`;
+        c.fill();
+      }
+
+      // Double luxury hairline frame
+      c.strokeStyle = "rgba(229, 199, 122, 0.48)";
+      c.lineWidth = 2;
+      c.strokeRect(48, 48, W - 96, H - 96);
+      c.strokeStyle = "rgba(229, 199, 122, 0.18)";
+      c.lineWidth = 1;
+      c.strokeRect(66, 66, W - 132, H - 132);
+
+      // Corner diamonds
+      const corners = [
+        [48, 48], [W - 48, 48], [48, H - 48], [W - 48, H - 48]
+      ];
+      c.fillStyle = "#E5C77A";
+      corners.forEach(([cx, cy]) => {
+        c.save();
+        c.translate(cx, cy);
+        c.rotate(Math.PI / 4);
+        c.fillRect(-5, -5, 10, 10);
+        c.restore();
+      });
+
+      // Top Edition label with crisp vector 4-point gold stars
+      function drawStar(cx, cy, outerR, innerR, color) {
+        c.save();
+        c.fillStyle = color;
+        c.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const r = i % 2 === 0 ? outerR : innerR;
+          const a = (Math.PI * i) / 4 - Math.PI / 2;
+          const px = cx + Math.cos(a) * r;
+          const py = cy + Math.sin(a) * r;
+          if (i === 0) c.moveTo(px, py);
+          else c.lineTo(px, py);
+        }
+        c.closePath();
+        c.fill();
+        c.restore();
+      }
+
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.fillStyle = "#E5C77A";
+      c.font = '500 22px "Plus Jakarta Sans", sans-serif';
+      c.fillText("M M X X V I I  ·  E D I T I O N", W / 2, 175);
+      drawStar(W / 2 - 210, 175, 9, 3.2, "#E5C77A");
+      drawStar(W / 2 + 210, 175, 9, 3.2, "#E5C77A");
+
+      // Recipient & sender (ONLY sender's own name — never hardcoded Jani Mihir)
+      const from = senderInput.value.trim();
+      const to = recipientInput.value.trim();
+      const note = customNoteInput.value.trim() || DEFAULT_NOTE;
+      c.fillStyle = "#FFF3CF";
+      c.font = 'italic 52px "Cormorant Garamond", Georgia, serif';
+      c.fillText(to ? `Dear ${to},` : "With Warmest Wishes,", W / 2, 340);
+
+      // Kicker
+      c.fillStyle = "#F7F4EC";
+      c.font = '500 36px "Cinzel", Georgia, serif';
+      c.fillText("H A P P Y   N E W   Y E A R", W / 2, 465);
+
+      // Sculptural 2027 gradient
+      const yrGrad = c.createLinearGradient(W * 0.25, 520, W * 0.75, 760);
+      yrGrad.addColorStop(0, "#FFF6D8");
+      yrGrad.addColorStop(0.5, "#E5C77A");
+      yrGrad.addColorStop(1, "#B8933F");
+      c.shadowColor = "rgba(229, 199, 122, 0.35)";
+      c.shadowBlur = 45;
+      c.fillStyle = yrGrad;
+      c.font = '700 220px "Cinzel", Georgia, serif';
+      c.fillText("2027", W / 2, 620);
+      c.shadowBlur = 0;
+
+      // Divider line
+      const divGrad = c.createLinearGradient(W / 2 - 180, 0, W / 2 + 180, 0);
+      divGrad.addColorStop(0, "rgba(229, 199, 122, 0)");
+      divGrad.addColorStop(0.5, "rgba(229, 199, 122, 0.85)");
+      divGrad.addColorStop(1, "rgba(229, 199, 122, 0)");
+      c.strokeStyle = divGrad;
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.moveTo(W / 2 - 180, 770);
+      c.lineTo(W / 2 + 180, 770);
+      c.stroke();
+
+      // Personal note wrapped
+      c.fillStyle = "#D8D2C5";
+      c.font = '400 40px "Cormorant Garamond", Georgia, serif';
+      wrapCanvasText(c, note, W / 2, 910, 740, 56);
+
+      // Footer signature (only rendered when sender enters their name; clean emblem if blank)
+      if (from) {
+        c.strokeStyle = divGrad;
+        c.beginPath();
+        c.moveTo(W / 2 - 90, 1095);
+        c.lineTo(W / 2 + 90, 1095);
+        c.stroke();
+
+        c.fillStyle = "#9A958B";
+        c.font = '400 18px "Plus Jakarta Sans", sans-serif';
+        c.fillText("W I T H   W A R M T H   F R O M", W / 2, 1142);
+
+        const spacedFrom = from.toUpperCase().split("").join(" ");
+        c.fillStyle = "#F2D991";
+        c.font = from.length > 22
+          ? '600 28px "Cinzel", Georgia, serif'
+          : '600 38px "Cinzel", Georgia, serif';
+        c.fillText(spacedFrom, W / 2, 1196, 860);
+      } else {
+        c.strokeStyle = divGrad;
+        c.beginPath();
+        c.moveTo(W / 2 - 90, 1135);
+        c.lineTo(W / 2 + 90, 1135);
+        c.stroke();
+        drawStar(W / 2, 1135, 9, 3, "#E5C77A");
+        c.fillStyle = "#9A958B";
+        c.font = '400 18px "Plus Jakarta Sans", sans-serif';
+        c.fillText("W I T H   W A R M E S T   W I S H E S", W / 2, 1185);
+      }
+
+      // Reliable filename & Blob-first download with attached <a> element
+      const safeTo = slugifyPart(to, "greeting");
+      const safeFrom = from ? `-from-${slugifyPart(from, "")}` : "";
+      const filename = `happy-new-year-2027-${safeTo}${safeFrom}.png`;
+
+      const blob = await canvasToBlobPromise(off);
+      if (blob) {
+        triggerBlobDownload(blob, filename);
+      } else {
+        triggerDataUrlDownload(off.toDataURL("image/png"), filename);
+      }
+
+      createBurst(width * 0.5, height * 0.25, null, 0.85);
+      showToast("Greeting card PNG downloaded!");
+    } catch {
+      showToast("Download failed. Please try again in Chrome or Safari.");
+    } finally {
+      setTimeout(() => {
+        isDownloading = false;
+        downloadCardBtn.disabled = false;
+        if (downloadCardLabel) downloadCardLabel.textContent = originalLabel;
+      }, 650);
+    }
   }
 
   downloadCardBtn.addEventListener("click", downloadGreetingCard);
