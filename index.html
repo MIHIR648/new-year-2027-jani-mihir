@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#060608">
+  <meta name="description" content="A luminous dark-and-gold New Year 2027 greeting crafted with warmth by Jani Mihir. Release a wish lantern, ignite golden fireworks, personalize your greeting, and share.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Happy New Year 2027 — From Jani Mihir">
+  <meta property="og:description" content="Wishing you grace, brilliance, and unforgettable moments in 2027. Open for a golden celebration and personalized greeting.">
+  <meta property="og:image" content="og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Happy New Year 2027 — From Jani Mihir">
+  <meta name="twitter:description" content="A luxury New Year 2027 wish from Jani Mihir. Tap to launch fireworks and release a wish into the sky.">
+  <meta name="twitter:image" content="og-image.png">
+  <title>Happy New Year 2027 — Jani Mihir</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060608'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23e5c77a' stroke-width='1.5' stroke-opacity='0.8'/%3E%3Cpath d='M32 10 L35 16 L41 19 L35 22 L32 28 L29 22 L23 19 L29 16 Z' fill='%23e5c77a'/%3E%3Ctext x='32' y='48' text-anchor='middle' font-family='Georgia, serif' font-size='20' letter-spacing='2' fill='%23fff3cf'%3EJM%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Live Starfield, Fireworks & Lantern Canvas -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Atmospheric Layers -->
+  <div class="aurora aurora-1" aria-hidden="true"></div>
+  <div class="aurora aurora-2" aria-hidden="true"></div>
+  <div class="aurora aurora-3" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Minimal Luxury Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <a href="#top" class="brand" aria-label="Jani Mihir New Year 2027 Home">
+      <span class="brand-monogram" aria-hidden="true">
+        <span class="brand-monogram-inner">JM</span>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Jani Mihir</span>
+        <span class="brand-edition">Edition MMXXVII</span>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <span class="status-pill" id="status-pill" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">Countdown</span>
+      </span>
+
+      <button type="button" class="icon-btn" id="sound-btn" aria-label="Toggle celebration chime sound" aria-pressed="false" title="Toggle Sound">
+        <svg class="icon icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+        <svg class="icon icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        <span class="icon-btn-label" id="sound-label">Sound</span>
+      </button>
+
+      <a href="#personalize" class="header-cta magnetic-btn" data-strength="0.22">
+        <span class="btn-sheen" aria-hidden="true"></span>
+        <span>Share Wish</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="eyebrow reveal">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span class="eyebrow-star" aria-hidden="true">&#10022;</span>
+          <span class="eyebrow-text">A New Chapter Awaits &middot; MMXXVII</span>
+          <span class="eyebrow-star" aria-hidden="true">&#10022;</span>
+          <span class="eyebrow-line" aria-hidden="true"></span>
+        </div>
+
+        <p class="hero-recipient reveal" id="hero-greeting">With Warmest Wishes</p>
+
+        <h1 class="hero-title reveal" id="hero-title">
+          <span class="hero-kicker">Happy New Year</span>
+          <span class="hero-year-wrap">
+            <span class="hero-year-glow" aria-hidden="true">2027</span>
+            <span class="hero-year" data-text="2027">2027</span>
+          </span>
+        </h1>
+
+        <p class="hero-subtitle reveal">
+          May every quiet dawn bring clarity, every bold dream find its wings,
+          and every passing season glow with grace.
+          <span class="hero-from">Crafted with warmth by <strong>Jani Mihir</strong></span>
+        </p>
+
+        <!-- Countdown Grid (auto-switches at Midnight 2027) -->
+        <div class="countdown-wrapper reveal" id="countdown-wrapper" role="timer" aria-live="off" aria-label="Countdown to New Year 2027">
+          <div class="countdown-label">Counting down to the first light of 2027</div>
+          <div class="countdown-grid" id="countdown">
+            <div class="time-card">
+              <span class="corner tl" aria-hidden="true"></span>
+              <span class="corner tr" aria-hidden="true"></span>
+              <span class="corner bl" aria-hidden="true"></span>
+              <span class="corner br" aria-hidden="true"></span>
+              <span class="time-value" id="cd-days">00</span>
+              <span class="time-unit">Days</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-card">
+              <span class="corner tl" aria-hidden="true"></span>
+              <span class="corner tr" aria-hidden="true"></span>
+              <span class="corner bl" aria-hidden="true"></span>
+              <span class="corner br" aria-hidden="true"></span>
+              <span class="time-value" id="cd-hours">00</span>
+              <span class="time-unit">Hours</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-card">
+              <span class="corner tl" aria-hidden="true"></span>
+              <span class="corner tr" aria-hidden="true"></span>
+              <span class="corner bl" aria-hidden="true"></span>
+              <span class="corner br" aria-hidden="true"></span>
+              <span class="time-value" id="cd-minutes">00</span>
+              <span class="time-unit">Minutes</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-card">
+              <span class="corner tl" aria-hidden="true"></span>
+              <span class="corner tr" aria-hidden="true"></span>
+              <span class="corner bl" aria-hidden="true"></span>
+              <span class="corner br" aria-hidden="true"></span>
+              <span class="time-value" id="cd-seconds">00</span>
+              <span class="time-unit">Seconds</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Celebration Banner (visible once 2027 arrives) -->
+        <div class="celebration-banner" id="celebration-banner" hidden>
+          <span class="celebration-ornament" aria-hidden="true">&#10022; &nbsp; &#10022; &nbsp; &#10022;</span>
+          <p class="celebration-title">Welcome to 2027</p>
+          <p class="celebration-sub">The new year has arrived. Cheers to brilliance, health, and boundless horizons.</p>
+        </div>
+
+        <!-- Primary & Secondary Luxury Animated Buttons -->
+        <div class="hero-actions reveal">
+          <button type="button" class="btn btn-gold magnetic-btn" id="ignite-btn" data-strength="0.28">
+            <span class="btn-sheen" aria-hidden="true"></span>
+            <span class="btn-content">
+              <svg class="btn-icon spark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4L3.5 10.5l6.4-2.1L12 2z"/>
+              </svg>
+              <span>Ignite Celebration</span>
+            </span>
+          </button>
+
+          <a href="#personalize" class="btn btn-obsidian magnetic-btn" data-strength="0.25">
+            <span class="btn-border-glow" aria-hidden="true"></span>
+            <span class="btn-surface" aria-hidden="true"></span>
+            <span class="btn-content">
+              <span>Personalize &amp; Share</span>
+              <svg class="btn-icon arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <p class="sky-hint reveal">
+          <span class="hint-dot" aria-hidden="true"></span>
+          <span class="hint-desktop">Click anywhere in the night sky to launch golden fireworks</span>
+          <span class="hint-mobile">Tap anywhere in the sky to launch fireworks</span>
+        </p>
+      </div>
+
+      <a href="#letter" class="scroll-cue" aria-label="Scroll to New Year letter">
+        <span class="scroll-cue-text">Scroll</span>
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- THE SIGNATURE LETTER -->
+    <section class="section letter-section" id="letter" aria-labelledby="letter-heading">
+      <div class="container">
+        <article class="letter-card reveal">
+          <svg class="deco-corner tl" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M1 47V9C1 4.58 4.58 1 9 1H47" stroke="currentColor" stroke-width="1"/>
+            <path d="M8 47V16C8 11.58 11.58 8 16 8H47" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.55"/>
+            <circle cx="8" cy="8" r="2" fill="currentColor"/>
+          </svg>
+          <svg class="deco-corner tr" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M47 47V9C47 4.58 43.42 1 39 1H1" stroke="currentColor" stroke-width="1"/>
+            <path d="M40 47V16C40 11.58 36.42 8 32 8H1" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.55"/>
+            <circle cx="40" cy="8" r="2" fill="currentColor"/>
+          </svg>
+          <svg class="deco-corner bl" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M1 1V39C1 43.42 4.58 47 9 47H47" stroke="currentColor" stroke-width="1"/>
+            <path d="M8 1V32C8 36.42 11.58 40 16 40H47" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.55"/>
+            <circle cx="8" cy="40" r="2" fill="currentColor"/>
+          </svg>
+          <svg class="deco-corner br" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M47 1V39C47 43.42 43.42 47 39 47H1" stroke="currentColor" stroke-width="1"/>
+            <path d="M40 1V32C40 36.42 36.42 40 32 40H1" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.55"/>
+            <circle cx="40" cy="40" r="2" fill="currentColor"/>
+          </svg>
+
+          <div class="letter-eyebrow">A Personal Note</div>
+          <h2 class="letter-heading" id="letter-heading">To New Horizons &amp; Timeless Light</h2>
+
+          <div class="letter-divider" aria-hidden="true">
+            <span></span>
+            <i>&#10022;</i>
+            <span></span>
+          </div>
+
+          <p class="letter-salutation" id="letter-salutation">Dear Friend,</p>
+
+          <blockquote class="custom-note-callout" id="custom-note-callout" hidden>
+            <span class="callout-mark" aria-hidden="true">&ldquo;</span>
+            <span id="custom-note-callout-text"></span>
+            <span class="callout-mark" aria-hidden="true">&rdquo;</span>
+          </blockquote>
+
+          <div class="letter-body" id="letter-body">
+            <p>
+              As the final hours of 2026 turn softly into midnight, pause for a breath of gratitude
+              for every lesson carried, every smile shared, and every quiet triumph that brought you here.
+            </p>
+            <p>
+              In <strong>2027</strong>, I wish for you days filled with unhurried joy, work that sparks
+              genuine pride, health that steadies your stride, and people who remind you how deeply
+              your light matters in this world.
+            </p>
+            <p>
+              Here is to stepping forward with courage, humility, and grace — and making this new
+              chapter your finest yet.
+            </p>
+          </div>
+
+          <div class="letter-signoff">
+            <span class="signoff-lead">With warmest regards,</span>
+            <div class="signature-wrap" aria-label="Jani Mihir signature">
+              <svg class="signature-svg" viewBox="0 0 360 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <text x="180" y="56" text-anchor="middle" class="signature-text">Jani Mihir</text>
+                <path class="signature-flourish" d="M44 72 C 118 60, 226 84, 316 64" stroke="url(#sigGrad)" stroke-width="1.8" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="sigGrad" x1="0" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#b8933f" stop-opacity="0.2"/>
+                    <stop offset="45%" stop-color="#e5c77a"/>
+                    <stop offset="80%" stop-color="#fff3cf"/>
+                    <stop offset="100%" stop-color="#b8933f" stop-opacity="0.15"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="signoff-date">January 1, 2027 &middot; India</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOUR PILLARS OF 2027 -->
+    <section class="section pillars-section" id="pillars" aria-labelledby="pillars-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Four Wishes For The Year</span>
+          <h2 class="section-title" id="pillars-heading">The Pillars of 2027</h2>
+          <p class="section-sub">Tap any card to send a golden blessing spark into the sky.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <button type="button" class="pillar-card tilt-card reveal" data-color="#E5C77A" data-blessing="May calm and quiet elegance guide every decision you make in 2027.">
+            <span class="card-spotlight" aria-hidden="true"></span>
+            <span class="pillar-num">01</span>
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l2.2 6.8H21l-5.5 4 2.1 6.7L12 16.4 6.4 20.5l2.1-6.7L3 9.8h6.8L12 3z"/>
+              </svg>
+            </span>
+            <span class="pillar-title">Grace</span>
+            <span class="pillar-desc">Calm amidst the rush, clarity in every choice, and poise through every turn.</span>
+            <span class="pillar-action">Send spark &rarr;</span>
+          </button>
+
+          <button type="button" class="pillar-card tilt-card reveal" data-color="#FFF0BF" data-blessing="May your boldest ambitions rise into meaningful achievements this year.">
+            <span class="card-spotlight" aria-hidden="true"></span>
+            <span class="pillar-num">02</span>
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19V5"/>
+                <path d="M5 12l7-7 7 7"/>
+              </svg>
+            </span>
+            <span class="pillar-title">Ambition</span>
+            <span class="pillar-desc">Bold horizons pursued with patience, refined into craft that endures.</span>
+            <span class="pillar-action">Send spark &rarr;</span>
+          </button>
+
+          <button type="button" class="pillar-card tilt-card reveal" data-color="#D7B28E" data-blessing="May radiant health, deep rest, and lasting vitality accompany every morning.">
+            <span class="card-spotlight" aria-hidden="true"></span>
+            <span class="pillar-num">03</span>
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 2"/>
+              </svg>
+            </span>
+            <span class="pillar-title">Vitality</span>
+            <span class="pillar-desc">Restful nights, radiant health, and peaceful energy to savor every morning.</span>
+            <span class="pillar-action">Send spark &rarr;</span>
+          </button>
+
+          <button type="button" class="pillar-card tilt-card reveal" data-color="#F2CFA0" data-blessing="May love, laughter, and cherished company fill every chapter of 2027.">
+            <span class="card-spotlight" aria-hidden="true"></span>
+            <span class="pillar-num">04</span>
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </span>
+            <span class="pillar-title">Togetherness</span>
+            <span class="pillar-desc">Honest laughter, deepening bonds, and shared memories that outshine gold.</span>
+            <span class="pillar-action">Send spark &rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WISH LANTERN RITUAL -->
+    <section class="section lantern-section" id="lantern" aria-labelledby="lantern-heading">
+      <div class="container">
+        <div class="lantern-panel reveal">
+          <div class="lantern-copy">
+            <span class="section-eyebrow">Interactive Ritual</span>
+            <h2 class="section-title" id="lantern-heading">Release a Wish into 2027</h2>
+            <p class="section-sub">
+              Write a quiet intention, gratitude, or dream. Watch it ascend as a glowing
+              golden lantern across tonight&rsquo;s sky.
+            </p>
+            <div class="lantern-counter" aria-live="polite">
+              <span class="lantern-counter-num" id="lantern-count">1</span>
+              <span class="lantern-counter-text" id="lantern-counter-text">golden lantern glowing in this sky</span>
+            </div>
+          </div>
+
+          <form class="lantern-form" id="lantern-form" autocomplete="off">
+            <div class="field-group">
+              <label for="wish-input" class="field-label">Your 2027 Intention</label>
+              <input
+                type="text"
+                id="wish-input"
+                class="luxury-input"
+                maxlength="90"
+                placeholder="e.g. Peace, growth, and joy..."
+                required
+              >
+            </div>
+
+            <div class="quick-wishes" aria-label="Quick wish suggestions">
+              <button type="button" class="chip-btn" data-wish="Good health & inner peace">Health &amp; Peace</button>
+              <button type="button" class="chip-btn" data-wish="Bold growth & success">Bold Growth</button>
+              <button type="button" class="chip-btn" data-wish="Endless joy with loved ones">Joy &amp; Love</button>
+            </div>
+
+            <button type="submit" class="btn btn-gold magnetic-btn lantern-submit" data-strength="0.22">
+              <span class="btn-sheen" aria-hidden="true"></span>
+              <span class="btn-content">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2c2.5 2.5 4 5.5 4 9a4 4 0 0 1-8 0c0-3.5 1.5-6.5 4-9z"/>
+                  <path d="M10 18h4"/>
+                  <path d="M11 21h2"/>
+                </svg>
+                <span>Release Lantern</span>
+              </span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONALIZE & SHARE STUDIO -->
+    <section class="section studio-section" id="personalize" aria-labelledby="studio-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Made For Sharing</span>
+          <h2 class="section-title" id="studio-heading">Personalize &amp; Share Your Wish</h2>
+          <p class="section-sub">
+            Create a bespoke greeting link or download a high-resolution dark-gold card for WhatsApp &amp; Instagram.
+          </p>
+        </div>
+
+        <div class="studio-grid reveal">
+          <!-- Controls -->
+          <div class="studio-controls">
+            <div class="field-group">
+              <label for="recipient-input" class="field-label">Recipient&rsquo;s Name</label>
+              <input
+                type="text"
+                id="recipient-input"
+                class="luxury-input"
+                maxlength="40"
+                placeholder="e.g. Priya, Rahul, or My Dear Family"
+              >
+            </div>
+
+            <div class="field-group">
+              <label for="custom-note-input" class="field-label">Personal Message <span class="optional-tag">(Optional)</span></label>
+              <textarea
+                id="custom-note-input"
+                class="luxury-input luxury-textarea"
+                rows="3"
+                maxlength="180"
+                placeholder="Leave blank to use Jani Mihir&rsquo;s signature message..."
+              ></textarea>
+            </div>
+
+            <div class="studio-actions">
+              <button type="button" class="btn btn-gold magnetic-btn" id="copy-link-btn" data-strength="0.2">
+                <span class="btn-sheen" aria-hidden="true"></span>
+                <span class="btn-content">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                  <span id="copy-link-label">Copy Personal Link</span>
+                </span>
+              </button>
+
+              <button type="button" class="btn btn-obsidian magnetic-btn" id="download-card-btn" data-strength="0.2">
+                <span class="btn-border-glow" aria-hidden="true"></span>
+                <span class="btn-surface" aria-hidden="true"></span>
+                <span class="btn-content">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  <span>Download Card (PNG)</span>
+                </span>
+              </button>
+
+              <button type="button" class="btn btn-ghost" id="whatsapp-btn">
+                <span class="btn-sheen" aria-hidden="true"></span>
+                <span class="btn-content">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                  </svg>
+                  <span>WhatsApp</span>
+                </span>
+              </button>
+
+              <button type="button" class="btn btn-ghost" id="native-share-btn" hidden>
+                <span class="btn-sheen" aria-hidden="true"></span>
+                <span class="btn-content">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3"/>
+                    <circle cx="6" cy="12" r="3"/>
+                    <circle cx="18" cy="19" r="3"/>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                  </svg>
+                  <span>Share</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Luxury Preview Card -->
+          <div class="preview-wrap">
+            <div class="preview-card tilt-card" id="preview-card" aria-label="Live preview of greeting card">
+              <span class="card-spotlight" aria-hidden="true"></span>
+              <span class="corner tl" aria-hidden="true"></span>
+              <span class="corner tr" aria-hidden="true"></span>
+              <span class="corner bl" aria-hidden="true"></span>
+              <span class="corner br" aria-hidden="true"></span>
+
+              <div class="preview-top">
+                <span class="preview-star">&#10022;</span>
+                <span class="preview-kicker">MMXXVII &middot; EDITION</span>
+                <span class="preview-star">&#10022;</span>
+              </div>
+
+              <div class="preview-mid">
+                <p class="preview-to" id="preview-to">Dear Friend,</p>
+                <p class="preview-wish-label">Happy New Year</p>
+                <p class="preview-year">2027</p>
+                <p class="preview-note" id="preview-note">
+                  May 2027 bring you serene joy, radiant health, and bold dreams fulfilled.
+                </p>
+              </div>
+
+              <div class="preview-bottom">
+                <span class="preview-line"></span>
+                <span class="preview-from-label">With warmth from</span>
+                <span class="preview-sender">Jani Mihir</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-seal" aria-hidden="true">
+        <span>JM</span>
+      </div>
+      <p class="footer-tagline">Wishing you a luminous, prosperous, and unforgettable 2027.</p>
+      <p class="footer-credit">Designed with care &middot; <strong>Jani Mihir</strong> &middot; New Year MMXXVII</p>
+
+      <div class="footer-actions">
+        <button type="button" class="btn btn-ghost footer-btn" id="finale-btn">
+          <span class="btn-sheen" aria-hidden="true"></span>
+          <span class="btn-content">Replay Grand Finale</span>
+        </button>
+        <a href="#top" class="btn btn-ghost footer-btn">
+          <span class="btn-sheen" aria-hidden="true"></span>
+          <span class="btn-content">Back to Top &uarr;</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toast-text"></span>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
