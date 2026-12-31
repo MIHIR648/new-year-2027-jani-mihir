@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <!-- Live Starfield, Fireworks & Lantern Canvas -->
@@ -98,7 +98,7 @@
         <p class="hero-subtitle reveal">
           May every quiet dawn bring clarity, every bold dream find its wings,
           and every passing season glow with grace.
-          <span class="hero-from">Crafted with warmth by <strong>Jani Mihir</strong></span>
+          <span class="hero-from" id="hero-from">Crafted with warmth by <strong id="hero-from-name">Jani Mihir</strong></span>
         </p>
 
         <!-- Countdown Grid (auto-switches at Midnight 2027) -->
@@ -250,10 +250,10 @@
           </div>
 
           <div class="letter-signoff">
-            <span class="signoff-lead">With warmest regards,</span>
-            <div class="signature-wrap" aria-label="Jani Mihir signature">
+            <span class="signoff-lead" id="letter-signoff-lead">With warmest regards,</span>
+            <div class="signature-wrap" id="signature-wrap" aria-label="Sender signature">
               <svg class="signature-svg" viewBox="0 0 360 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <text x="180" y="56" text-anchor="middle" class="signature-text">Jani Mihir</text>
+                <text x="180" y="56" text-anchor="middle" class="signature-text" id="letter-signature-text">Jani Mihir</text>
                 <path class="signature-flourish" d="M44 72 C 118 60, 226 84, 316 64" stroke="url(#sigGrad)" stroke-width="1.8" stroke-linecap="round"/>
                 <defs>
                   <linearGradient id="sigGrad" x1="0" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
@@ -554,6 +554,6 @@
     <span id="toast-text"></span>
   </div>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=3" defer></script>
 </body>
 </html>

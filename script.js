@@ -23,7 +23,11 @@
   const finaleBtn = document.getElementById("finale-btn");
 
   const heroGreeting = document.getElementById("hero-greeting");
+  const heroFrom = document.getElementById("hero-from");
   const letterSalutation = document.getElementById("letter-salutation");
+  const letterSignoffLead = document.getElementById("letter-signoff-lead");
+  const signatureWrap = document.getElementById("signature-wrap");
+  const letterSignatureText = document.getElementById("letter-signature-text");
   const customNoteCallout = document.getElementById("custom-note-callout");
   const customNoteCalloutText = document.getElementById("custom-note-callout-text");
   const customNoteCalloutFrom = document.getElementById("custom-note-callout-from");
@@ -802,6 +806,7 @@
     const cleanFrom = (from || "").trim();
     const cleanTo = (to || "").trim();
     const cleanMsg = (msg || "").trim();
+    const isPersonalizedMessage = Boolean(cleanFrom || cleanMsg);
 
     if (cleanTo) {
       heroGreeting.textContent = `Dear ${cleanTo},`;
@@ -809,12 +814,53 @@
       previewTo.textContent = `Dear ${cleanTo},`;
       document.title = cleanFrom
         ? `Happy New Year 2027, ${cleanTo} — From ${cleanFrom}`
-        : `Happy New Year 2027, ${cleanTo} — From Jani Mihir`;
+        : `Happy New Year 2027, ${cleanTo}`;
     } else {
       heroGreeting.textContent = "With Warmest Wishes";
       letterSalutation.textContent = "Dear Friend,";
       previewTo.textContent = "Dear Friend,";
-      document.title = "Happy New Year 2027 — Jani Mihir";
+      document.title = cleanFrom
+        ? `Happy New Year 2027 — From ${cleanFrom}`
+        : "Happy New Year 2027 — Jani Mihir";
+    }
+
+    // Hero "from" line & Letter signature switch to the sender's name whenever a personalized message/sender is used
+    if (heroFrom) {
+      heroFrom.textContent = "";
+      if (cleanFrom) {
+        heroFrom.appendChild(document.createTextNode("Sent with warmth by "));
+        const strong = document.createElement("strong");
+        strong.textContent = cleanFrom;
+        heroFrom.appendChild(strong);
+      } else if (cleanMsg) {
+        heroFrom.textContent = "With warmest wishes for 2027";
+      } else {
+        heroFrom.appendChild(document.createTextNode("Crafted with warmth by "));
+        const strong = document.createElement("strong");
+        strong.textContent = "Jani Mihir";
+        heroFrom.appendChild(strong);
+      }
+    }
+
+    if (letterSignatureText) {
+      if (cleanFrom) {
+        letterSignatureText.textContent = cleanFrom;
+        // Scale down gracefully for longer sender names so it never clips inside viewBox="0 0 360 88"
+        const fs = cleanFrom.length > 18 ? 36 : cleanFrom.length > 13 ? 44 : 58;
+        letterSignatureText.style.fontSize = `${fs}px`;
+        if (signatureWrap) signatureWrap.setAttribute("aria-label", `${cleanFrom} signature`);
+        if (letterSignoffLead) letterSignoffLead.textContent = "With warmest regards,";
+      } else if (isPersonalizedMessage) {
+        letterSignatureText.textContent = "Warmest Wishes";
+        letterSignatureText.style.fontSize = "44px";
+        if (signatureWrap) signatureWrap.setAttribute("aria-label", "Warmest wishes signature");
+        if (letterSignoffLead) letterSignoffLead.textContent = "Sending you light,";
+      } else {
+        letterSignatureText.textContent = "Jani Mihir";
+        letterSignatureText.style.fontSize = "58px";
+        if (signatureWrap) signatureWrap.setAttribute("aria-label", "Jani Mihir signature");
+        if (letterSignoffLead) letterSignoffLead.textContent = "With warmest regards,";
+      }
     }
 
     // Sender name ONLY applies to the personalized message section / card / share
